@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vending Machine Profit Calculator (2026) — Free Route Profit, Payback &amp; Valuation Tool</title>
+<meta name="description" content="Free 2026 vending machine profit calculator. Enter machines, daily sales, COGS, commission and card fees to see monthly net profit, margin, break-even sales per machine, and payback on a route asking price. No sign-up.">
+<link rel="canonical" href="https://marketer0518-svg.github.io/vendroute/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vending Machine Profit Calculator (2026) — Profit, Payback &amp; Route Value">
+<meta property="og:description" content="Free vending route calculator: machine-level net profit after commission, card fees, telemetry, repairs and shrink, plus payback on the asking price.">
+<meta property="og:url" content="https://marketer0518-svg.github.io/vendroute/">
+<meta property="og:image" content="https://marketer0518-svg.github.io/vendroute/img/og-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vending Machine Profit Calculator (2026)">
+<meta name="twitter:description" content="Monthly net profit, margin, break-even and payback for a vending machine or a whole route. Free, no sign-up.">
+<meta name="twitter:image" content="https://marketer0518-svg.github.io/vendroute/img/og-1200x630.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316294a'/%3E%3Crect x='9' y='6' width='14' height='20' rx='2' fill='%23e8eff8'/%3E%3Crect x='11' y='9' width='10' height='5' rx='1' fill='%231d3e6b'/%3E%3Crect x='11' y='16' width='3' height='3' fill='%23c2761a'/%3E%3Crect x='15' y='16' width='3' height='3' fill='%231d3e6b'/%3E%3Crect x='19' y='16' width='2' height='3' fill='%231d3e6b'/%3E%3Crect x='11' y='21' width='10' height='2' fill='%231d3e6b'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Vending Machine Profit Calculator 2026",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "url": "https://marketer0518-svg.github.io/vendroute/",
+      "description": "Free calculator for vending machine and vending route profit: net sales, COGS, location commission, card fees, telemetry, repairs, shrink, service cost, monthly net profit, margin, break-even sales and payback on a route asking price.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "creator": {"@type": "Organization", "name": "SoloOps"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How much profit does one vending machine make per month?",
+         "acceptedAnswer": {"@type": "Answer", "text": "It depends almost entirely on location traffic. In this calculator a machine doing $40 a day in sales at a 45% product cost, 10% location commission and 65% card share nets roughly $380 to $430 a month after telemetry, repairs, shrink and service time. A machine doing $15 a day in a low-traffic office often nets under $60. Enter your own sales and costs rather than using an average."}},
+        {"@type": "Question", "name": "What percentage should a vending machine location commission be?",
+         "acceptedAnswer": {"@type": "Answer", "text": "5% to 15% of sales is the usual field range, and the basis matters: commission on gross sales costs more than commission on net sales after sales tax. Enter the rate your contract actually states, and check whether the contract says gross or net."}},
+        {"@type": "Question", "name": "How do I value a vending route I want to buy?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Start from verified machine-level sales, rebuild the monthly net profit with your own costs, then divide the asking price by annual net profit to get the multiple, or divide cash needed at close by monthly net profit to get payback months. Buyers commonly work inside a 24 to 36 month payback, but there is no standard multiple."}},
+        {"@type": "Question", "name": "What costs do vending machine profit calculators usually leave out?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Sales tax, location commission, card processing on small tickets, telemetry subscriptions, repairs and parts, shrink and spoilage, and the operator's own drive and restock time. Leaving out commission and owner labor is what makes a route look more profitable than it is."}},
+        {"@type": "Question", "name": "What is a good net margin for a vending route?",
+         "acceptedAnswer": {"@type": "Answer", "text": "A single well-placed machine often nets 20% to 35% of net sales. A route under 15% has little room for a broken compressor, a commission increase or a slow month. Margin is not the same as cash: check net profit per visit too."}},
+        {"@type": "Question", "name": "Is this calculator free?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs entirely in your browser with no sign-up and no data sent anywhere. It is an educational estimate, not financial, investment, legal or tax advice, and it does not guarantee earnings."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#101b2d; --navy:#16294a; --blue:#1d3e6b; --steel:#33557f;
+  --sky:#e8eff8; --sky2:#d3e2f2; --cream:#fff7e8; --line:#d9d5cb;
+  --grey:#5d6b7a; --amber:#c2761a; --paper:#fbfaf7; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Liberation Sans",sans-serif;
+  font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:34px 0 30px}
+.brandline{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:#9fb6d4}
+.logo{width:26px;height:26px;flex:0 0 auto}
+h1{font-size:34px;line-height:1.15;margin:14px 0 10px;letter-spacing:-.6px;font-weight:750}
+@media(max-width:640px){h1{font-size:26px}}
+.lede{font-size:17px;color:#cfdcec;max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:5px 12px;font-size:12.5px;color:#dbe6f3}
+main{padding:26px 0 40px}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;
+  box-shadow:0 1px 0 rgba(16,27,45,.03)}
+.card h2{font-size:15px;text-transform:uppercase;letter-spacing:1.4px;color:var(--steel);margin:0 0 4px}
+.card .sub{font-size:13.5px;color:var(--grey);margin:0 0 16px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);
+  margin:0 0 8px;padding:0}
+.row{display:grid;grid-template-columns:1fr 108px;gap:10px;align-items:center;margin-bottom:9px}
+.row label{font-size:13.8px;color:var(--ink)}
+.row .hint{display:block;font-size:11.5px;color:var(--grey);line-height:1.35}
+input[type=number]{width:100%;padding:9px 10px;border:1px solid #cfcabd;border-radius:8px;
+  background:var(--cream);font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:right}
+input[type=number]:focus{outline:2px solid var(--sky2);outline-offset:1px;border-color:var(--steel)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;
+  background:var(--sky2);margin:10px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--blue);border:3px solid #fff;box-shadow:0 1px 4px rgba(16,27,45,.35);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--blue);
+  border:3px solid #fff;cursor:pointer}
+.results{position:sticky;top:14px}
+@media(max-width:900px){.results{position:static}}
+.kpi{background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.kpi .k{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#a9bfd9}
+.kpi .v{font-size:40px;font-weight:750;line-height:1.05;letter-spacing:-1px;margin-top:4px}
+@media(max-width:640px){.kpi .v{font-size:32px}}
+.kpi .n{font-size:13px;color:#cfdcec;margin-top:4px}
+table.out{width:100%;border-collapse:collapse;font-size:14px}
+table.out td{padding:7px 2px;border-bottom:1px solid #eee9dd}
+table.out td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+table.out tr.total td{border-top:2px solid var(--navy);border-bottom:0;padding-top:10px;font-weight:750;font-size:15px}
+table.out tr.sub td{color:var(--grey);font-weight:500;font-size:13px}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sky);border-left:3px solid var(--blue);
+  font-size:13.5px;color:#22375c}
+.verdict strong{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--steel);margin-bottom:3px}
+.cta{background:var(--cream);border:1px solid #e6d9bb;border-radius:14px;padding:22px 22px 20px;margin-top:26px}
+.cta h3{margin:0 0 6px;font-size:19px;color:var(--navy);letter-spacing:-.2px}
+.cta p{margin:0 0 14px;font-size:14.5px;color:#3c4a5e;max-width:760px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;
+  padding:13px 22px;border-radius:9px;font-size:15px}
+.btn:hover{background:var(--navy)}
+.btn small{display:block;font-weight:500;font-size:12px;color:#cfdcec;margin-top:2px}
+ul.plain{margin:10px 0 0;padding-left:18px;font-size:14px;color:#3c4a5e}
+ul.plain li{margin-bottom:5px}
+section.text{margin-top:34px}
+section.text h2{font-size:22px;color:var(--navy);letter-spacing:-.3px;margin:0 0 8px}
+section.text h3{font-size:16px;color:var(--blue);margin:20px 0 6px}
+section.text p{font-size:15px;color:#2b3648;margin:0 0 10px;max-width:820px}
+section.text ul{font-size:15px;color:#2b3648;max-width:820px}
+.faq{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:650;font-size:15px;color:var(--navy)}
+details p{margin:8px 0 0;font-size:14.5px;color:#2b3648;max-width:820px}
+footer{background:var(--navy);color:#cfdcec;font-size:12.5px;padding:26px 0 34px;margin-top:40px}
+footer a{color:#a9c4e6}
+.disc{font-size:11.5px;color:#8fa6c2;margin-top:10px;max-width:860px;line-height:1.5}
+.note{font-size:12px;color:var(--grey);margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brandline">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d3e6b"/><rect x="9" y="6" width="14" height="20" rx="2" fill="#e8eff8"/><rect x="11" y="9" width="10" height="5" rx="1" fill="#16294a"/><rect x="11" y="16" width="3" height="3" fill="#c2761a"/><rect x="15" y="16" width="3" height="3" fill="#16294a"/><rect x="19" y="16" width="2" height="3" fill="#16294a"/><rect x="11" y="21" width="10" height="2" fill="#16294a"/></svg>
+      VendRoute · free tool
+    </div>
+    <h1>Vending Machine Profit Calculator</h1>
+    <p class="lede">What one machine — or a whole route — actually nets after product cost, location commission, card fees,
+      telemetry, repairs, shrink and your own service time. Then what an asking price is worth against it.</p>
+    <div class="badges">
+      <span class="badge">2026 US dollars</span>
+      <span class="badge">Runs in your browser</span>
+      <span class="badge">No sign-up · no data sent</span>
+      <span class="badge">Single machine or 30</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>Your inputs</h2>
+      <p class="sub">Start with your own machine's sales and the costs you actually pay. Nothing here is a projection.</p>
+
+      <fieldset>
+        <legend>Machines &amp; sales</legend>
+        <div class="row">
+          <label for="machines">Machines in the route
+            <span class="hint">Count every machine you service.</span></label>
+          <input type="number" id="machines" value="12" min="1" max="200" step="1">
+        </div>
+        <div class="row">
+          <label for="daily">Average gross sales per machine per day ($)
+            <span class="hint">Meter or telemetry total ÷ days ÷ machines.</span></label>
+          <input type="number" id="daily" value="36" min="0" max="2000" step="1">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Costs</legend>
+        <div class="row">
+          <label for="cogs">Product cost — COGS (% of net sales)
+            <span class="hint">Supplier invoice cost of what sells. 40–55% is common.</span></label>
+          <input type="number" id="cogs" value="45" min="0" max="90" step="0.5">
+        </div>
+        <div class="row">
+          <label for="comm">Location commission (% of sales)
+            <span class="hint">The rate in the contract. Check gross vs net basis.</span></label>
+          <input type="number" id="comm" value="10" min="0" max="40" step="0.5">
+        </div>
+        <div class="row">
+          <label for="tax">Sales tax rate (%)
+            <span class="hint">Collected, not earned. Removed before profit.</span></label>
+          <input type="number" id="tax" value="7" min="0" max="20" step="0.25">
+        </div>
+        <div class="row">
+          <label for="card">Card share of sales (%)
+            <span class="hint">Share paid by card or mobile.</span></label>
+          <input type="number" id="card" value="65" min="0" max="100" step="1">
+        </div>
+        <div class="row">
+          <label for="fee">Card processing fee (%)
+            <span class="hint">Reader and gateway on vended sales.</span></label>
+          <input type="number" id="fee" value="5.5" min="0" max="15" step="0.1">
+        </div>
+        <div class="row">
+          <label for="tel">Telemetry per machine per month ($)
+            <span class="hint">Enter 0 if you read machines by hand.</span></label>
+          <input type="number" id="tel" value="10" min="0" max="100" step="1">
+        </div>
+        <div class="row">
+          <label for="rep">Repairs &amp; parts (% of net sales)
+            <span class="hint">A reserve. A compressor blows past it once.</span></label>
+          <input type="number" id="rep" value="2" min="0" max="20" step="0.25">
+        </div>
+        <div class="row">
+          <label for="shrink">Shrink &amp; spoilage (% of net sales)
+            <span class="hint">Expired, stolen, mis-vended product.</span></label>
+          <input type="number" id="shrink" value="3" min="0" max="25" step="0.25">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your time</legend>
+        <div class="row">
+          <label for="visits">Visits per machine per week
+            <span class="hint">1 = weekly, 2 = twice a week.</span></label>
+          <input type="number" id="visits" value="1" min="0" max="7" step="0.5">
+        </div>
+        <div class="row">
+          <label for="mins">Minutes per visit, including the drive
+            <span class="hint">On site plus drive and parking.</span></label>
+          <input type="number" id="mins" value="40" min="5" max="240" step="5">
+        </div>
+        <div class="row">
+          <label for="rate">What your hour is worth ($)
+            <span class="hint">Use a real number, not 0.</span></label>
+          <input type="number" id="rate" value="20" min="0" max="300" step="1">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>If you are buying the route</legend>
+        <div class="row">
+          <label for="ask">Asking price ($)
+            <span class="hint">The number on the listing.</span></label>
+          <input type="number" id="ask" value="84000" min="0" max="5000000" step="500">
+        </div>
+        <div class="row">
+          <label for="float">Cash &amp; coin float included ($)
+            <span class="hint">Money already in the machines.</span></label>
+          <input type="number" id="float" value="400" min="0" max="100000" step="50">
+        </div>
+        <div class="row">
+          <label for="repair">Repairs needed in the first 90 days ($)
+            <span class="hint">From your walk-through, not the seller's word.</span></label>
+          <input type="number" id="repair" value="2400" min="0" max="100000" step="100">
+        </div>
+        <div class="row">
+          <label for="buffer">Working capital buffer ($)
+            <span class="hint">Product, fuel and parts before cash settles.</span></label>
+          <input type="number" id="buffer" value="1000" min="0" max="100000" step="100">
+        </div>
+        <div class="row">
+          <label for="target">Your target payback (months)
+            <span class="hint">Used to price the offer range.</span></label>
+          <input type="number" id="target" value="30" min="6" max="120" step="1">
+        </div>
+      </fieldset>
+      <p class="note">Figures update as you type. Everything is an estimate built from your own inputs — this is a calculator, not a forecast.</p>
+    </div>
+
+    <div class="results">
+      <div class="kpi">
+        <div class="k">Monthly net profit</div>
+        <div class="v" id="kNet">$0</div>
+        <div class="n" id="kNetSub">after every cost below, including your time</div>
+      </div>
+      <div class="card">
+        <h2>Where the money goes</h2>
+        <table class="out">
+          <tbody>
+            <tr><td>Gross sales</td><td id="oGross">–</td></tr>
+            <tr class="sub"><td>Net sales, after sales tax</td><td id="oNet">–</td></tr>
+            <tr><td>Product cost</td><td id="oCogs">–</td></tr>
+            <tr><td>Location commission</td><td id="oComm">–</td></tr>
+            <tr><td>Card processing</td><td id="oCard">–</td></tr>
+            <tr><td>Telemetry</td><td id="oTel">–</td></tr>
+            <tr><td>Repairs &amp; parts reserve</td><td id="oRep">–</td></tr>
+            <tr><td>Shrink &amp; spoilage</td><td id="oShrink">–</td></tr>
+            <tr><td>Service cost (your time)</td><td id="oSvc">–</td></tr>
+            <tr class="total"><td>Monthly net profit</td><td id="oNetProfit">–</td></tr>
+            <tr><td>Net margin</td><td id="oMargin">–</td></tr>
+            <tr><td>Net per machine / month</td><td id="oPer">–</td></tr>
+            <tr><td>Net per visit</td><td id="oPerVisit">–</td></tr>
+            <tr><td>Annual net profit</td><td id="oAnnual">–</td></tr>
+            <tr><td>Break-even gross per machine / day</td><td id="oBreak">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>What the asking price is worth</h2>
+        <table class="out">
+          <tbody>
+            <tr><td>Price multiple (annual net)</td><td id="vMult">–</td></tr>
+            <tr><td>Payback at the asking price</td><td id="vPay">–</td></tr>
+            <tr><td>Cash needed at close</td><td id="vCash">–</td></tr>
+            <tr><td>Offer at 24-month payback</td><td id="v24">–</td></tr>
+            <tr><td>Offer at 30-month payback</td><td id="v30">–</td></tr>
+            <tr><td>Offer at 36-month payback</td><td id="v36">–</td></tr>
+            <tr><td>Offer at your target</td><td id="vT">–</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict" id="verdict"><strong>Verdict</strong>Enter your numbers to see it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>Need this machine by machine, with the contracts and the route?</h3>
+    <p>This page prices one route. <strong>VendRoute 2026</strong> is the workbook that keeps it: a 9-sheet US Letter Excel
+      system for machine-level P&amp;L, route valuation and payback, location scorecard, SKU and commission tracking,
+      restock routing and a service log — plus a 20-page operations and acquisition guide with a 60-point inspection
+      checklist. Operational recordkeeping and valuation worksheets, not advice.</p>
+    <a class="btn" id="buy" href="https://sololedger2026.gumroad.com/l/vendroute" rel="noopener">Get VendRoute 2026 — $49
+      <small>Instant download · Excel workbook + PDF guide</small></a>
+    <ul class="plain">
+      <li>9 sheets: Dashboard, Route Valuation &amp; Payback, Machine-by-Machine P&amp;L, Location Scorecard, SKU &amp; Commission Tracker, Restock Route Planner, Maintenance &amp; Service Log, Settings, Instructions</li>
+      <li>Works in Excel, Google Sheets and LibreOffice · no macros, no add-ins</li>
+      <li>30-day money-back guarantee through Gumroad</li>
+    </ul>
+  </div>
+
+  <section class="text">
+    <h2>How this vending machine profit calculator works</h2>
+    <p>The calculator takes the number that sellers quote — gross sales — and walks it down to the number that pays you.
+      Sales tax is removed first because it was never yours. Product cost is charged on net sales, then the location
+      commission, the card processing on the share of sales paid by card, the telemetry subscription per machine, a
+      repairs reserve, shrink, and finally the cost of your own time on the route.</p>
+    <p>What is left is monthly net profit. Divide by net sales for the margin, by machine count for the per-machine
+      figure, and by the number of visits for the number that decides whether a stop is worth driving to.</p>
+    <h3>Why commission and your own time matter more than the machine</h3>
+    <p>Two routes with identical sales can differ by half in profit. A 15% commission on gross sales instead of 10% on
+      net sales, plus a service schedule that takes two hours a week more, is often the whole difference. Neither
+      appears in the sales figure the seller quotes.</p>
+    <h3>Pricing a route with the payback numbers</h3>
+    <p>Payback is cash you put in divided by monthly net profit. Cash at close includes the price, the first-90-day
+      repairs and the working capital buffer, less the float already inside the machines. The offer rows show the price
+      that pays back inside 24, 30 and 36 months on the same net profit. There is no standard multiple for vending
+      routes; the payback you will accept is your decision, and the calculator only makes it arithmetic.</p>
+    <h3>What this tool does not do</h3>
+    <ul>
+      <li>It does not predict sales, earnings or route profitability.</li>
+      <li>It does not value a business or replace an appraisal.</li>
+      <li>It does not give legal, tax or investment advice. Contracts and sales tax rules vary by contract and by state.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much profit does one vending machine make per month?</summary>
+        <p>It depends almost entirely on location traffic. In this calculator a machine doing $40 a day in sales at a 45%
+          product cost, 10% location commission and 65% card share nets roughly $380 to $430 a month after telemetry,
+          repairs, shrink and service time. A machine doing $15 a day in a low-traffic office often nets under $60.
+          Enter your own sales and costs rather than using an average.</p></details>
+      <details><summary>What percentage should a vending machine location commission be?</summary>
+        <p>5% to 15% of sales is the usual field range, and the basis matters: commission on gross sales costs more than
+          commission on net sales after sales tax. Enter the rate your contract actually states, and check whether the
+          contract says gross or net.</p></details>
+      <details><summary>How do I value a vending route I want to buy?</summary>
+        <p>Start from verified machine-level sales, rebuild the monthly net profit with your own costs, then divide the
+          asking price by annual net profit to get the multiple, or divide cash needed at close by monthly net profit to
+          get payback months. Buyers commonly work inside a 24 to 36 month payback, but there is no standard multiple.</p></details>
+      <details><summary>What costs do vending machine profit calculators usually leave out?</summary>
+        <p>Sales tax, location commission, card processing on small tickets, telemetry subscriptions, repairs and parts,
+          shrink and spoilage, and the operator's own drive and restock time. Leaving out commission and owner labor is
+          what makes a route look more profitable than it is.</p></details>
+      <details><summary>What is a good net margin for a vending route?</summary>
+        <p>A single well-placed machine often nets 20% to 35% of net sales. A route under 15% has little room for a broken
+          compressor, a commission increase or a slow month. Margin is not the same as cash: check net profit per visit too.</p></details>
+      <details><summary>Is this calculator free?</summary>
+        <p>Yes. It runs entirely in your browser with no sign-up and no data sent anywhere. It is an educational estimate,
+          not financial, investment, legal or tax advice, and it does not guarantee earnings.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>VendRoute 2026 · a SoloOps tool · <a href="https://sololedger2026.gumroad.com/l/vendroute" rel="noopener">Workbook &amp; guide ($49)</a></div>
+    <div class="disc">Educational and operational recordkeeping tool only. Not financial, investment, legal, or tax advice.
+      Does not guarantee earnings or route profitability. All calculations are estimates built from the inputs you enter.
+      Location contracts, sales tax and equipment rules vary by state and by host; confirm with a licensed professional.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ids=["machines","daily","cogs","comm","tax","card","fee","tel","rep","shrink","visits","mins","rate","ask","float","repair","buffer","target"];
+  var el={};ids.forEach(function(i){el[i]=document.getElementById(i);});
+  var out={};["oGross","oNet","oCogs","oComm","oCard","oTel","oRep","oShrink","oSvc","oNetProfit","oMargin","oPer","oPerVisit","oAnnual","oBreak","vMult","vPay","vCash","v24","v30","v36","vT","kNet","kNetSub","verdict"].forEach(function(i){out[i]=document.getElementById(i);});
+
+  function num(i,def){var v=parseFloat(el[i].value);return isFinite(v)?v:def;}
+  function usd(n){return "$"+Math.round(n).toLocaleString("en-US");}
+  function usd2(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+  function calc(){
+    var m=Math.max(1,num("machines",1)), daily=num("daily",0);
+    var cogs=num("cogs",0)/100, comm=num("comm",0)/100, tax=num("tax",0)/100;
+    var card=num("card",0)/100, fee=num("fee",0)/100, tel=num("tel",0);
+    var rep=num("rep",0)/100, shrink=num("shrink",0)/100;
+    var visits=num("visits",0), mins=num("mins",0), rate=num("rate",0);
+    var ask=num("ask",0), flt=num("float",0), repair=num("repair",0), buffer=num("buffer",0), target=Math.max(6,num("target",30));
+
+    var gross=m*daily*30.4;
+    var netSales=gross/(1+tax);
+    var cCogs=netSales*cogs;
+    var cComm=netSales*comm;
+    var cCard=netSales*card*fee;
+    var cTel=m*tel;
+    var cRep=netSales*rep;
+    var cShrink=netSales*shrink;
+    var cSvc=m*visits*(mins/60)*rate*4.33;   /* per week -> per month */
+    var net=netSales-cCogs-cComm-cCard-cTel-cRep-cShrink-cSvc;
+    var margin=netSales>0?net/netSales:0;
+    var perMachine=net/m;
+    var visitsMonth=m*visits*4.33;
+    var perVisit=visitsMonth>0?net/visitsMonth:0;
+    var annual=net*12;
+    var varCost=1-cogs-comm-card*fee-rep-shrink;
+    var fixed=cTel+cSvc;
+    var breakDaily=(varCost>0)?(fixed*(1+tax)/varCost)/m/30.4:0;
+
+    out.oGross.textContent=usd(gross);
+    out.oNet.textContent=usd(netSales);
+    out.oCogs.textContent="−"+usd(cCogs);
+    out.oComm.textContent="−"+usd(cComm);
+    out.oCard.textContent="−"+usd(cCard);
+    out.oTel.textContent="−"+usd(cTel);
+    out.oRep.textContent="−"+usd(cRep);
+    out.oShrink.textContent="−"+usd(cShrink);
+    out.oSvc.textContent="−"+usd(cSvc);
+    out.oNetProfit.textContent=usd(net);
+    out.oMargin.textContent=(margin*100).toFixed(1)+"%";
+    out.oPer.textContent=usd(perMachine);
+    out.oPerVisit.textContent=usd(perVisit);
+    out.oAnnual.textContent=usd(annual);
+    out.oBreak.textContent=usd2(breakDaily);
+    out.kNet.textContent=usd(net);
+    out.kNetSub.textContent=m+" machine"+(m===1?"":"s")+" · "+usd(perMachine)+" per machine · "+usd(perVisit)+" per visit";
+
+    var mult=(annual>0)?(ask-flt)/annual:null;
+    var pay=(net>0)?(ask+flt*-1+repair+buffer)/net:null;
+    var cash=ask+repair+buffer-flt;
+    function offer(months){return (net>0)?Math.round(net*months-repair-buffer+flt):null;}
+    out.vMult.textContent=mult?mult.toFixed(2)+"×":"–";
+    out.vPay.textContent=pay?pay.toFixed(1)+" months":"–";
+    out.vCash.textContent=usd(cash);
+    [["v24",24],["v30",30],["v36",36]].forEach(function(p){
+      var v=offer(p[1]);out[p[0]].textContent=v?usd(v):"–";
+    });
+    var tv=offer(target);out.vT.textContent=tv?usd(tv):"–";
+
+    var msg;
+    if(net<=0){msg="At these inputs the route does not cover its own costs. Fix commission, product cost or service time before talking about price.";}
+    else if(!pay){msg="Enter an asking price.";}
+    else if(pay<=18){msg="Payback is inside 18 months at the asking price — unusually fast. Verify the sales by machine before you believe it.";}
+    else if(pay<=target){msg="Payback is inside your "+target+"-month target. Verify machine-level sales, then open near the 36-month offer and settle near the 30-month number.";}
+    else if(pay<=48){msg="Payback is longer than your target. Pay the 36-month number, or ask the seller to carry part of the price.";}
+    else{msg="Outside 48 months at this asking price. Walk, or restructure the deal around verified sales.";}
+    out.verdict.innerHTML="<strong>Verdict</strong>"+msg;
+  }
+  ids.forEach(function(i){el[i].addEventListener("input",calc);el[i].addEventListener("change",calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

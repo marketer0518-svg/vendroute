@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marketer0518-svg.github.io/vendroute/sitemap.xml
